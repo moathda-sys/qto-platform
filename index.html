@@ -46,7 +46,7 @@ header{background:var(--hdr);color:var(--on)}
 #snav{display:flex;align-items:center;margin-inline-start:12px;padding-inline-start:12px;border-inline-start:1px solid #2a6148;gap:6px}
 #snav .seg{background:#113d2b;border-color:#23583f}#snav .seg.sub a{color:#a8c2b3;height:30px}#snav .seg.sub a:hover{color:#fff}
 #snav .seg.sub a[aria-selected=true]{background:#e0b64c;color:#1b1503;box-shadow:none}#snav .seg.sub.sm{background:#0c3122}
-#snav:empty{display:none}.psub{display:none}
+#snav:empty{display:none}.psub{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;width:100%}
 #nav a{color:#a8c2b3;text-decoration:none;padding:0 10px;height:40px;display:flex;align-items:center;gap:6px;border-radius:8px;font-weight:500;white-space:nowrap}
 #nav a:hover{color:var(--on)}
 #nav a[aria-current]{color:#fff;background:var(--hdr2);box-shadow:inset 0 -3px 0 #e0b64c}
@@ -72,11 +72,11 @@ header{background:var(--hdr);color:var(--on)}
 .ctl .ic svg{width:18px;height:18px}
 #bnav{display:none}
 @media(max-width:900px){
- #snav{display:none!important}.psub{display:contents}
+ #snav{display:none!important}
  #nav{display:none}.brand span{display:none}
  .hd{padding:6px 10px;flex-wrap:nowrap}.ctl{margin:0;flex:1}#fw{flex:1;min-width:0;position:static}.fbtn{width:100%;max-width:none;justify-content:space-between}
  .pop{position:fixed;top:52px;inset-inline:8px;width:auto}.fpop .fr{grid-template-columns:1fr}.fpop .fr>b{padding:0}
- #bnav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--hdr);padding:2px 4px calc(2px + env(safe-area-inset-bottom))}
+ #bnav{display:grid;grid-template-columns:repeat(2,1fr);background:var(--hdr);padding:2px 4px calc(2px + env(safe-area-inset-bottom))}
  #bnav a{color:#a8c2b3;text-decoration:none;display:grid;justify-items:center;font-size:13px;padding:6px 0;min-height:48px;border-radius:8px}
  #bnav a[aria-current]{color:#fff;background:var(--hdr2);box-shadow:inset 0 3px 0 #e0b64c}
  #bnav svg{width:20px;height:20px}
@@ -105,6 +105,16 @@ main>*{flex:1;min-height:0}
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
 .seg button{border:0;background:transparent;padding:0 13px;height:34px;border-radius:7px;font-weight:500;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--pri);color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.shbar{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px}
+.shbar::-webkit-scrollbar{height:10px;-webkit-appearance:none;display:block}.shbar::-webkit-scrollbar-track{background:var(--grp)}.shbar::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--pri) 55%,var(--grp));border-radius:6px;border:2px solid var(--grp)}
+.shg{display:flex;flex-direction:column;gap:3px;flex:none}.shg small{font-size:11.5px;color:var(--mute);font-weight:600;padding-inline-start:4px}
+.shc{display:flex;gap:3px;background:var(--grp);border:1px solid var(--line);border-radius:10px;padding:3px}
+.shc a{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:7px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;position:relative}
+.shc a:hover{background:var(--pri2)}
+.shc a q{quotes:none;font-size:11.5px;font-weight:600;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);border-radius:9px;padding:1px 7px;font-family:"Inter",sans-serif}
+.shc a.on{background:var(--gold);color:#1b1503;box-shadow:inset 0 -2px 0 color-mix(in srgb,#000 18%,var(--gold))}.shc a.on q{background:rgba(0,0,0,.12);color:#1b1503}
+.shc .dot{width:7px;height:7px;border-radius:50%;background:var(--bad);position:absolute;top:4px;inset-inline-end:4px}
+.shs{width:1px;align-self:stretch;background:var(--line);margin-top:16px;flex:none}
 .seg.sub a{display:flex;align-items:center;padding:0 13px;height:32px;border-radius:7px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:14px}
 .seg.sub a[aria-selected=true]{background:var(--pri);color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
 .seg.sub.sm{background:var(--grp)}.seg.sub.sm a{height:28px;font-size:13px;padding:0 10px}.seg.sub.sm a[aria-selected=true]{background:var(--c-earth,var(--pri))}
@@ -148,14 +158,25 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 .dash{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .dtop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .dtop h1{font-size:clamp(22px,3vw,32px);margin-inline-start:auto;white-space:nowrap;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.kpi{padding:8px 14px 9px;border-inline-start:1px solid var(--line);border-top:4px solid var(--kc,var(--pri));display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
-.kpi .ki{grid-row:span 2;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--kc) 15%,transparent);color:var(--kc)}.kpi .ki svg{width:19px;height:19px}
-.kpi .gauge{grid-column:2}
-.kpi:first-child{border-inline-start:0}
-.kpi b{display:block;font-size:clamp(18px,2vw,25px);line-height:1.2;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.kpi span{font-size:13px;color:var(--mute)}
-.kpi.hot{background:var(--gold2)}.kpi.hot b{color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpi{font:inherit;text-align:start;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;display:flex;flex-direction:column;gap:1px;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;min-width:0}
+.kpi:hover{transform:translateY(-2px);border-color:var(--kc);box-shadow:0 6px 16px light-dark(rgb(15 26 42/.10),rgb(0 0 0/.35))}
+.kpi b{font-size:clamp(20px,2.2vw,30px);line-height:1.15;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--pri)}
+.kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi span em{font-style:normal;font-weight:400;font-size:12px}
+.kpi .ks{font-size:12px;color:var(--mute)}
+.kpi .kd{font-style:normal;font-size:11.5px;color:var(--mute);margin-top:4px;opacity:.85}
+.kpi.on{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 -4px 0 var(--gold);transform:none}
+.kpi.on b{color:#fff}.kpi.on span,.kpi.on .ks{color:#cfe3d8}.kpi.on .kd{color:var(--gold);opacity:1}
+.kpi.on::after{content:"";position:absolute;bottom:-9px;inset-inline-start:calc(50% - 8px);border:8px solid transparent;border-top-color:var(--gold);border-bottom:0}
+.dpanel{display:flex;flex-direction:column;min-height:0;flex:1;border-top:3px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent);padding:10px;gap:8px}
+.dph{font-weight:700;color:var(--pri);font-size:15px;padding:0 4px}
+.dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;min-height:0;flex:1}
+.rq{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 8px;padding:4px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.rq span{font-size:13px;color:var(--mute)}.rq b{font-size:22px;font-family:"Inter",sans-serif}.rq small{color:var(--mute)}.rq .gauge{grid-column:1/4}
+.sh{font-size:13px;margin:12px 2px 6px;color:var(--mute)}
+.dg2 .cb{overflow-x:auto!important}.dg2 .cb::-webkit-scrollbar{height:10px}
+.cb table td:first-child,.cb table th:first-child{white-space:nowrap;position:sticky;inset-inline-start:0;background:var(--panel);z-index:1}
+.cb table tfoot td:first-child{background:inherit}
 .dg{display:grid;gap:10px;min-height:0}
 .dg.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dg.q{grid-template-columns:minmax(0,1.55fr) minmax(0,1.3fr) minmax(0,.9fr);grid-template-rows:repeat(3,minmax(0,1fr))}
@@ -164,14 +185,14 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 .dg.c{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))}
 #dpick{display:none}
 @media(max-width:900px){
- .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
- .kpi:nth-child(4){border-inline-start:0}
- .kpi:nth-child(n+4){border-top-width:4px}.kpi .ki{display:none}.kpi{grid-template-columns:1fr}
- .dtop h1{display:none}
- #dpick{display:block;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 10px;width:100%}
- .dg.g4,.dg.q,.dg.c{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
- .dg .card{display:none}.dg .card.sel{display:flex}
- .dg.q .big{grid-row:auto}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .kpi{padding:8px 9px 6px}.kpi b{font-size:19px}.kpi span{font-size:12px}.kpi .kd{display:none}.kpi .ks{display:none}
+ .kpi.on::after{bottom:-8px}
+ .dg2{grid-template-columns:minmax(0,1fr);flex:none}
+ .dash{display:flex;flex-direction:column;overflow-y:auto}.dpanel{flex:none}
+ .dg2 .card{overflow:visible}
+ .dg2 .cb{overflow-y:visible!important;overflow-x:auto!important;max-height:none}
+ .dg2 .cb::-webkit-scrollbar{height:10px}
 }
 </style>
 
@@ -323,7 +344,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 <script>
 {
 /* ================= i18n ================= */
-const T={ar:{appName:'منصة حصر الكميات',share:'إرسال',undo:'تراجع',tDash:'لوحة التحكم',gReinf:'التسليح',gBars:'أسياخ',gSite:'البنية التحتية',gSiteS:'التحتية',gEarth:'الأعمال الترابية',gNet:'الشبكات',gRoad:'الطرق والأرصفة',sConc:'خرسانة',sFw:'شدات',sFin:'تشطيبات',sBldg:'مبنى',sSite:'موقع',tHome:'الرئيسية',tInfS:'التحتية',tCivil:'المدني',tRebar:'الحديد',tStir:'الكانات',tInfra:'البنية التحتية',tRates:'الأسعار',tSet:'القوائم',
+const T={ar:{appName:'منصة حصر الكميات',share:'إرسال',undo:'تراجع',tDash:'لوحة التحكم',gReinf:'التسليح',gTables:'جداول الكميات',gBars:'أسياخ',gSite:'البنية التحتية',gSiteS:'التحتية',gEarth:'الأعمال الترابية',gNet:'الشبكات',gRoad:'الطرق والأرصفة',sConc:'خرسانة',sFw:'شدات',sFin:'تشطيبات',sBldg:'مبنى',sSite:'موقع',tHome:'الرئيسية',tInfS:'التحتية',tCivil:'المدني',tRebar:'الحديد',tStir:'الكانات',tInfra:'البنية التحتية',tRates:'الأسعار',tSet:'القوائم',
 allP:'كل المشاريع',allF:'كل الأدوار',dia:'القطر',project:'المشروع',allE:'كل العناصر',colNeck:'أعمدة ورقاب',gen:'عام',qty:'الكميات',cost:'التكاليف',sAll:'الكل',sSub:'الأساسات وتحت الأرض',sSuper:'البنية الفوقية',sInfra:'البنية التحتية',sCivil:'المدني / الإنشائي',sArch:'المعماري',
 conc:'الخرسانة',reb:'الحديد',ratio:'نسبة الحديد',exc:'الحفر',fw:'الشدات',total:'إجمالي التكلفة',concEl:'الخرسانة حسب العنصر',rebDia:'الحديد حسب القطر',costPk:'التكلفة حسب البند',checks:'فحص البيانات',
 concFl:'الخرسانة: عنصر × دور',rebMx:'مصفوفة الحديد (كجم)',earth:'الأعمال الترابية',fin:'التشطيبات',infra:'البنية التحتية',pk:'البند',amt:'التكلفة',share2:'%',rate:'السعر',unit:'الوحدة',q:'الكمية',el:'العنصر',fl:'الدور',
@@ -347,7 +368,7 @@ iss:'خلايا تحتاج مراجعة',issOnly:'المشاكل فقط',vMiss:'
 repT:'تقرير الكميات',fmtT:'الصيغة',fText:'نص',fPdf:'PDF',fXl:'Excel',mkPdf:'تحميل PDF',mkXl:'تحميل Excel',pdfHint:'يُحمَّل ملف PDF مباشرة بصفحات A4.',
 meT:'بيانات التقرير',meName:'الاسم',meTitle:'المسمى',meCo:'الجهة',meSig:'صورة التوقيع',meUseSig:'إظهار التوقيع في التقرير',meDel:'حذف التوقيع',preparedBy:'إعداد',date:'التاريخ',sigL:'التوقيع',
 mXlOut:'تصدير Excel',mXlIn:'استيراد Excel',mRep:'تقرير (نص · PDF · Excel)',mMe:'بيانات التقرير والتوقيع',mReset:'إرجاع البيانات الأصلية',scopeL:'النطاق',printBlocked:'الطباعة غير متاحة هنا — افتح المنصة من ملفها أو من GitHub'},
-en:{appName:'Quantity Takeoff',share:'Send',undo:'Undo',tDash:'Dashboard',gReinf:'Reinforcement',gBars:'Bars',gSite:'Infrastructure',gSiteS:'Infra',gEarth:'Earthworks',gNet:'Networks',gRoad:'Roads & paving',sConc:'Concrete',sFw:'Formwork',sFin:'Finishing',sBldg:'Building',sSite:'Site',tHome:'Home',tInfS:'Infra',tCivil:'Civil',tRebar:'Rebar',tStir:'Stirrups',tInfra:'Infrastructure',tRates:'Rates',tSet:'Lists',
+en:{appName:'Quantity Takeoff',share:'Send',undo:'Undo',tDash:'Dashboard',gReinf:'Reinforcement',gTables:'Quantity tables',gBars:'Bars',gSite:'Infrastructure',gSiteS:'Infra',gEarth:'Earthworks',gNet:'Networks',gRoad:'Roads & paving',sConc:'Concrete',sFw:'Formwork',sFin:'Finishing',sBldg:'Building',sSite:'Site',tHome:'Home',tInfS:'Infra',tCivil:'Civil',tRebar:'Rebar',tStir:'Stirrups',tInfra:'Infrastructure',tRates:'Rates',tSet:'Lists',
 allP:'All projects',allF:'All floors',dia:'Dia',project:'Project',allE:'All elements',colNeck:'Columns & necks',gen:'General',qty:'Quantities',cost:'Costs',sAll:'All',sSub:'Substructure',sSuper:'Superstructure',sInfra:'Infrastructure',sCivil:'Civil / structural',sArch:'Architectural',
 conc:'Concrete',reb:'Rebar',ratio:'Steel ratio',exc:'Excavation',fw:'Formwork',total:'Total cost',concEl:'Concrete by element',rebDia:'Rebar by diameter',costPk:'Cost by package',checks:'Data checks',
 concFl:'Concrete: element × floor',rebMx:'Rebar matrix (kg)',earth:'Earthwork',fin:'Finishing',infra:'Infrastructure',pk:'Package',amt:'Cost',share2:'%',rate:'Rate',unit:'Unit',q:'Qty',el:'Element',fl:'Floor',
@@ -381,7 +402,7 @@ Manhole:'غرفة تفتيش رئيسية','Catch Basin':'مصيدة أمطار'
 Basecourse:'طبقة أساس',Subgrade:'تجهيز التربة',Kerbstone:'بردورات','Interlock Paving':'رصف انترلوك',Sidewalk:'أرصفة',Road:'طريق',Cleanout:'فتحة تنظيف',General:'عام'};
 const FL_AR={Footing:'الأساسات',Under:'تحت الأرض',Ground:'الأرضي',First:'الأول',Second:'الثاني',Roof:'السطح / بيت الدرج',Basement:'القبو',Stair:'بيت الدرج',External:'خارجي',General:'عام',All:'الكل'};
 let L='ar';try{L=localStorage.getItem('qto.lang')||'ar'}catch(e){}
-const t=k=>T[L][k]??k,tr=v=>v==null?'':(L==='ar'&&AR[v])?AR[v]:String(v),trF=v=>v==null||v===''?'':(L==='ar'&&FL_AR[v])?FL_AR[v]:String(v);
+const t=k=>T[L][k]??k,tr=v=>v==null?'':(L==='ar'&&AR[v])?AR[v]:String(v),trF=v=>v==null||v===''?'':v==='__sub'?(L==='ar'?'تحت الأرض (الكل)':'All below ground'):(L==='ar'&&FL_AR[v])?FL_AR[v]:String(v);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 
@@ -427,6 +448,7 @@ let F={p:'VA1',f:'',e:'',dash:'gen',scope:'all',card:0,group:true};
 try{Object.assign(F,JSON.parse(localStorage.getItem('qto.f')||'{}'))}catch(e){}
 const saveF=()=>{try{localStorage.setItem('qto.f',JSON.stringify(F))}catch(e){}};
 const SUB=new Set(['Footing','Under','Basement']);
+const fOK=r=>!F.f||(F.f==='__sub'?SUB.has(r.f):r.f===F.f);
 
 /* ================= calculations (same as the Excel file) ================= */
 const N=v=>typeof v==='number'&&isFinite(v)?v:(v===''||v==null||isNaN(+v)?0:+v);
@@ -468,15 +490,15 @@ function calcAll(){
 const normE=e=>e==='Neck'?'Column':e;
 const cnt=p=>{const c=(LS().count||{})[p];return c===undefined||c===''?1:N(c)};
 const pOK=r=>!F.p||(F.p==='*'?cnt(r.p)>0:r.p===F.p);
-const inPF=r=>pOK(r)&&(!F.f||r.f===F.f)&&(!F.e||normE(r.e)===F.e);
+const inPF=r=>pOK(r)&&fOK(r)&&(!F.e||normE(r.e)===F.e);
 const elLabel=e=>e==='Column'&&hasNeck()?t('colNeck'):tr(e);
-const hasNeck=()=>[...D.rebar,...D.stir].some(r=>r.e==='Neck'&&pOK(r)&&(!F.f||r.f===F.f));
-function elsAvail(){const m=new Map();const pf=r=>pOK(r)&&(!F.f||r.f===F.f);
+const hasNeck=()=>[...D.rebar,...D.stir].some(r=>r.e==='Neck'&&pOK(r)&&fOK(r));
+function elsAvail(){const m=new Map();const pf=r=>pOK(r)&&fOK(r);
  D.civil.filter(pf).forEach(r=>{if(!r.e)return;const k=normE(r.e);const o=m.get(k)||{v:0,kg:0};if(r.t==='Concrete')o.v+=r._q||0;else o.o=(o.o||0)+(r._q||0);m.set(k,o)});
  D.rebar.concat(D.stir).filter(pf).forEach(r=>{if(!r.e)return;const k=normE(r.e);const o=m.get(k)||{v:0,kg:0};o.kg+=r._kg||0;m.set(k,o)});
  const order=[...LS().el.Concrete,...LS().rebEl,...LS().el.Earthwork,...LS().el.Formwork,...LS().el.Finishing];
  return [...m.entries()].sort((a,b)=>(order.indexOf(a[0])+1||999)-(order.indexOf(b[0])+1||999))}
-function scoped(kind,r){const s=F.scope;if(s==='all')return true;if(s==='infra')return kind==='infra';if(kind==='infra')return false;
+function scoped(kind,r){const s='all';if(s==='all')return true;if(s==='infra')return kind==='infra';if(kind==='infra')return false;
  const ty=kind==='civil'?r.t:'Concrete';if(s==='arch')return ty==='Finishing';if(s==='civil')return ty!=='Finishing';
  const sub=SUB.has(r.f)||ty==='Earthwork';if(s==='sub')return sub&&ty!=='Finishing';if(s==='super')return !sub;return true}
 const sel=(kind,useScope=true)=>D[kind].filter(r=>(kind==='infra'?(!F.e&&pOK(r)):inPF(r))&&(!useScope||scoped(kind,r)));
@@ -494,7 +516,7 @@ function agg(){
  const byEl=by(conc,r=>r.e,r=>r._q);
  const days=i=>Object.entries(byEl).reduce((s,[e,v])=>{const p=N((R.prod[e]||[])[i]);return s+(p>0?v/p:0)},0);
  const lab=(days(0)+days(1))*N(g.wpc)*N(g.wage);
- const svc=F.scope==='all'&&!F.e&&!F.f?R.svc.reduce((s,x)=>s+N(x[1])*N(x[2]),0):0;
+ const svc=!F.e&&!F.f?R.svc.reduce((s,x)=>s+N(x[1])*N(x[2]),0):0;
  const pk=[[t('conc'),concCost],[t('reb'),kg/1000*N(g.rebar)],[t('formwork'),sum(fwR,r=>r._q*(ur(r.e)>0?ur(r.e):N(g.fw)))],[t('earthwork'),sum(ewR,r=>r._q*ur(r.e))],
   [t('finishing'),sum(fnR,r=>r._q*ur(r.e))],[t('infra'),sum(inf,r=>r._q*N(R.infra[r.t]))],[t('labour'),lab],[t('services'),svc],[t('cover'),concCost*N(g.cover)],[t('wproof'),sum(conc.filter(r=>SUB.has(r.f)),r=>r._q)*N(g.wp)]];
  return {civ,reb,sti,inf,conc,steel,vol,kg,dia,mx,byEl,byFl:by(conc,r=>r.f||'—',r=>r._q),pk,total:pk.reduce((s,x)=>s+x[1],0),
@@ -532,46 +554,49 @@ const LI_dia=()=>LS().dia.map(Number).sort((a,b)=>a-b);
 /* ================= dashboard ================= */
 function dash(){
  const a=agg(),R=D.rates,ratio=a.vol?a.kg/a.vol:0;
- const head=F.dash==='cost'?`${fmt(a.total)} ${t('sar')}`:`${fmt(a.vol,1)} ${t('m3')} · ${fmt(a.kg/1000,2)} ${t('t')}`;
  const gauge=`<div class="gauge" title="80–120 ${t('kgm3')}"><i class="ok" style="inset-inline-start:${80/200*100}%;width:${40/200*100}%"></i><i class="mk" style="inset-inline-start:${Math.min(100,ratio/200*100)}%"></i></div>`;
  const pkC=a.pk.map((x,i)=>[...x,PKC[i]]);
- const kp=F.dash==='cost'?[[t('total'),fmt(a.total),'cost','var(--c-cost)'],[t('perM3'),a.vol?fmt(a.total/a.vol):'—','ratio','var(--c-conc)'],...pkC.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,4).map(x=>[x[0],fmt(x[1]),'cost',x[2]])]
-  :[[t('conc')+' ('+t('m3')+')',fmt(a.vol,1),'conc','var(--c-conc)'],[t('reb')+' ('+t('t')+')',fmt(a.kg/1000,2),'reb','var(--c-reb)'],[t('ratio')+' ('+t('kgm3')+')',a.vol?fmt(ratio):'—','ratio','var(--c-st)',a.vol?gauge:''],
-   [t('exc')+' ('+t('m3')+')',fmt(a.exc),'exc','var(--c-earth)'],[t('fw')+' ('+t('m2')+')',fmt(a.fw),'fw','var(--c-fw)'],[t('total')+' ('+t('sar')+')',fmt(a.total),'cost','var(--c-cost)']];
- const hot=F.dash==='cost'?0:5;
- let cards=[];
- const ck=checks();const ckH=ck.length?ck.map(c=>`<div class="chk"><i style="background:var(--bad)">!</i><span class="bad">${esc(c)}</span></div>`).join(''):`<div class="chk"><i style="background:var(--good)">✓</i><span class="ok">${t('ckOK')}</span></div>`;
- const issT=['civil','rebar','stir','infra'].map(k=>[SHEETS[k].sheet,sel(k,false).reduce((s,r)=>s+Object.keys(validate(k,r)).length,0)]);
- const issH=issT.map(([n,c])=>`<div class="chk"><i style="background:${c?'var(--warn)':'var(--good)'}">${c?c:'✓'}</i><span>${esc(n)}${c?` — ${t('iss')}`:''}</span></div>`).join('');
- const diaO={};LI_dia().forEach(d=>{if(a.dia[d])diaO['Ø'+d]=a.dia[d]/1000});
  const infN=(F.p&&F.p!=='Inf'&&F.p!=='*')?`<p class="note">${t('infraNote')}</p>`:'';
- const pkObj=Object.fromEntries(a.pk),pkCol=k=>(pkC.find(x=>x[0]===k)||[])[2];
- const legend=pkC.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
- if(F.dash==='gen'){
-  cards=[[t('concEl'),t('m3'),bars(a.byEl,2,null,tr,'var(--c-conc)'),'','var(--c-conc)'],[t('rebDia'),t('t'),bars(diaO,2,Object.keys(diaO),x=>x,'var(--c-reb)'),'','var(--c-reb)'],
-   [t('costPk'),t('sar'),stackBar(a.pk,a.total)+bars(pkObj,0,null,x=>x,'',pkCol),'','var(--c-cost)'],[t('checks'),'',ckH+issH+(F.scope==='infra'?infN:''),'','var(--good)']];
- } else if(F.dash==='qty'){
-  const ds=LI_dia().filter(d=>Object.values(a.mx).some(o=>o[d])),fls=LS().floors.concat('—').filter(f=>a.mx[f]);
-  const mxRows=fls.map(f=>{const r=[trF(f),...ds.map(d=>a.mx[f][d]||0),ds.reduce((s,d)=>s+(a.mx[f][d]||0),0)];r.d=0;return r});
-  const mxT=fls.length?heatTbl([t('fl'),...ds.map(d=>'Ø'+d),t('total2')],mxRows,[t('total2'),...ds.map(d=>a.dia[d]||0),a.kg],'var(--c-reb)'):nodata();
+ const lenT=a.inf.filter(r=>r._u==='m').reduce((s,r)=>s+r._q,0);
+ const AR=L==='ar';
+ const kp=[['conc',t('conc'),t('m3'),fmt(a.vol,1),'var(--c-conc)'],['reb',t('reb'),t('t'),fmt(a.kg/1000,2),'var(--c-reb)',a.vol?`${fmt(ratio)} ${t('kgm3')}`:''],
+  ['fw',L==='ar'?'الشدات والتشطيبات':'Formwork & finishes',t('m2'),fmt(a.fw),'var(--c-fw)'],['exc',t('exc'),t('m3'),fmt(a.exc),'var(--c-earth)'],
+  ['inf',t('infra'),AR?'م.ط':'m',fmt(lenT),'var(--c-inf)'],['cost',t('total'),t('sar'),fmt(a.total),'var(--c-cost)']];
+ const K=kp.some(x=>x[0]===F.kpi)?F.kpi:'conc';
+ const panel=(title,unit,body,cc)=>card(title,unit,body,'',cc);
+ let P=[],ttl='';
+ if(K==='conc'){
   const els=LS().el.Concrete.filter(e=>a.byEl[e]),cfl=LS().floors.filter(f=>a.conc.some(r=>r.f===f));
   const cRows=els.map(e=>{const r=[tr(e),...cfl.map(f=>a.conc.filter(x=>x.e===e&&x.f===f).reduce((s,x)=>s+x._q,0)),a.byEl[e]];r.d=2;return r});
   const cT=els.length?heatTbl([t('el'),...cfl.map(trF),t('total2')],cRows,[t('total2'),...cfl.map(f=>a.byFl[f]||0),a.vol],'var(--c-conc)'):nodata();
-  const ewfw=Object.assign({},a.ew);if(a.fw)ewfw[t('fw')]=a.fw;
-  cards=[[t('concFl'),t('m3'),cT,'big','var(--c-conc)'],[t('rebMx'),t('reb')+' + '+t('tStir'),mxT,'big','var(--c-reb)'],
-   [t('earth')+' · '+t('fw'),'',bars(ewfw,1,null,tr,'var(--c-earth)'),'','var(--c-earth)'],[t('fin'),'',bars(a.fn,1,null,tr,'var(--c-fin)'),'','var(--c-fin)'],[t('infra'),'',bars(a.infQ,1,null,tr,'var(--c-inf)')+infN,'','var(--c-inf)']];
+  P=[panel(t('concEl'),t('m3'),bars(a.byEl,2,null,tr,'var(--c-conc)'),'var(--c-conc)'),panel(t('concFl'),t('m3'),cT,'var(--c-conc)')];
+ } else if(K==='reb'){
+  const diaO={};LI_dia().forEach(d=>{if(a.dia[d])diaO['Ø'+d]=a.dia[d]/1000});
+  const ds=LI_dia().filter(d=>Object.values(a.mx).some(o=>o[d])),fls=LS().floors.concat('—').filter(f=>a.mx[f]);
+  const mxRows=fls.map(f=>{const r=[trF(f),...ds.map(d=>a.mx[f][d]||0),ds.reduce((s,d)=>s+(a.mx[f][d]||0),0)];r.d=0;return r});
+  const mxT=fls.length?heatTbl([t('fl'),...ds.map(d=>'Ø'+d),t('total2')],mxRows,[t('total2'),...ds.map(d=>a.dia[d]||0),a.kg],'var(--c-reb)'):nodata();
+  const rq=a.vol?`<div class="rq"><span>${t('ratio')}</span><b>${fmt(ratio)}</b><small>${t('kgm3')}</small>${gauge}</div>`:'';
+  P=[panel(t('rebDia'),t('t'),rq+bars(diaO,2,Object.keys(diaO),x=>x,'var(--c-reb)'),'var(--c-reb)'),panel(t('rebMx'),t('reb')+' + '+t('tStir')+' · '+(AR?'كجم':'kg'),mxT,'var(--c-reb)')];
+ } else if(K==='fw'){
+  const fwEl={},fwFl={};a.civ.filter(r=>r.t==='Formwork').forEach(r=>{fwEl[r.e]=(fwEl[r.e]||0)+r._q;fwFl[r.f||'—']=(fwFl[r.f||'—']||0)+r._q});
+  P=[panel(AR?'الشدات حسب العنصر والدور':'Formwork by element & floor',t('m2'),bars(fwEl,1,null,tr,'var(--c-fw)')+(Object.keys(fwFl).length>1?bars(fwFl,1,LS().floors.concat('—'),trF,'var(--c-fw)'):''),'var(--c-fw)'),panel(t('fin'),'',bars(a.fn,1,null,tr,'var(--c-fin)'),'var(--c-fin)')];
+ } else if(K==='exc'){
+  const site={};a.inf.filter(r=>r.t==='Excavation'||r.t==='Backfill').forEach(r=>site[r.t]=(site[r.t]||0)+r._q);
+  P=[panel((AR?'الحفر والردم — مبنى':'Earthworks — building'),t('m3'),bars(a.ew,1,null,tr,'var(--c-earth)'),'var(--c-earth)'),panel((AR?'الحفر والردم — موقع':'Earthworks — site'),t('m3'),bars(site,1,null,tr,'var(--c-earth)')+infN,'var(--c-earth)')];
+ } else if(K==='inf'){
+  const net={},road={};Object.entries(a.infQ).forEach(([k,v])=>{if(EARTH_T.has(k))return;(infCat(k)==='road'?road:net)[k]=v});
+  P=[panel(t('gNet'),'',bars(net,1,null,tr,'var(--c-inf)')+infN,'var(--c-inf)'),panel(t('gRoad'),'',bars(road,1,null,tr,'var(--c-inf)'),'var(--c-inf)')];
  } else {
+  const legend=pkC.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
   const byFlC={},byElC={};a.conc.forEach(r=>{const c=r._q*N(R.grades[r.g]);byFlC[r.f||'—']=(byFlC[r.f||'—']||0)+c;byElC[r.e]=(byElC[r.e]||0)+c});
   a.steel.forEach(r=>{const c=r._kg/1000*N(R.gen.rebar);byFlC[r.f||'—']=(byFlC[r.f||'—']||0)+c;const e=r.e==='Neck'?'Column':r.e;byElC[e]=(byElC[e]||0)+c});
-  const costT=`${stackBar(a.pk,a.total)}<table><thead><tr><th>${t('pk')}</th><th class="n">${t('amt')}</th><th class="n">${t('share2')}</th></tr></thead><tbody>${legend.map(([k,v,c])=>`<tr><td><span class="tg" style="--tc:${c}">${esc(k)}</span></td><td class="n">${fmt(v)}</td><td class="n">${fmt(v/a.total*100)}%</td></tr>`).join('')}</tbody><tfoot><tr><td>${t('total2')}</td><td class="n">${fmt(a.total)}</td><td class="n">100%</td></tr></tfoot></table>`;
-  cards=[[t('costPk'),t('sar'),costT,'','var(--c-cost)'],[(L==='ar'?'خرسانة + حديد حسب العنصر':'Concrete + rebar by element'),t('sar'),bars(byElC,0,null,tr,'var(--c-conc)'),'','var(--c-conc)'],
-   [(L==='ar'?'خرسانة + حديد حسب الدور':'Concrete + rebar by floor'),t('sar'),bars(byFlC,0,LS().floors.concat('—'),trF,'var(--c-reb)'),'','var(--c-reb)'],[t('infra'),t('sar'),bars(a.infC,0,null,tr,'var(--c-inf)')+infN,'','var(--c-inf)']];
+  const costT=`${stackBar(a.pk,a.total)}<table><thead><tr><th>${t('pk')}</th><th class="n">${t('amt')}</th><th class="n">${t('share2')}</th></tr></thead><tbody>${legend.map(([k,v,c])=>`<tr><td><span class="tg" style="--tc:${c}">${esc(k)}</span></td><td class="n">${fmt(v)}</td><td class="n">${fmt(v/a.total*100)}%</td></tr>`).join('')}</tbody></table>`;
+  P=[panel(t('costPk'),t('sar'),costT,'var(--c-cost)'),panel((AR?'خرسانة + حديد حسب العنصر':'Concrete + rebar by element'),t('sar'),bars(byElC,0,null,tr,'var(--c-conc)')+`<h3 class="sh">${AR?'حسب الدور':'By floor'}</h3>`+bars(byFlC,0,LS().floors.concat('—'),trF,'var(--c-reb)'),'var(--c-conc)')];
  }
- const ci=Math.min(F.card,cards.length-1);
+ const kk=kp.find(x=>x[0]===K);
  return `<div class="dash">
- <div class="kpis">${kp.map((x,i)=>`<div class="kpi${i===hot?' hot':''}" style="--kc:${x[3]}"><span class="ki">${ico(x[2])}</span><b>${x[1]}</b><span>${esc(x[0])}</span>${x[4]||''}</div>`).join('')}</div>
- <div style="display:flex;flex-direction:column;gap:8px;min-height:0"><select id="dpick" aria-label="Card">${cards.map((c,i)=>`<option value="${i}"${i===ci?' selected':''}>${esc(c[0])}</option>`).join('')}</select>
- <div class="dg ${F.dash==='gen'?'g4':F.dash==='qty'?'q':'c'}" style="flex:1">${cards.map((c,i)=>card(c[0],c[1],c[2],(c[3]||'')+(i===ci?' sel':''),c[4])).join('')}</div></div></div>`;
+ <div class="kpis" role="tablist">${kp.map(x=>`<button class="kpi${x[0]===K?' on':''}" role="tab" aria-selected="${x[0]===K}" data-kpi="${x[0]}" style="--kc:${x[4]}"><b>${x[3]}</b><span>${esc(x[1])} <em>${esc(x[2])}</em></span>${x[5]?`<small class="ks">${esc(x[5])}</small>`:''}<i class="kd">${AR?'التفاصيل':'Details'} ${x[0]===K?'▴':'▾'}</i></button>`).join('')}</div>
+ <div class="dpanel"><div class="dph">${AR?'تفاصيل':'Details:'} ${esc(kk[1])}</div><div class="dg2">${P.join('')}</div></div></div>`;
 }
 function checks(){const out=[],c=sel('civil'),r=sel('rebar');
  const a=c.filter(x=>x._q&&(!x.t||!x.e)).length,b=c.filter(x=>x.t==='Concrete'&&!x.g&&x._q).length,d=r.filter(x=>has(x.L)&&(!x.e||!x.cm||!x.d)).length;
@@ -581,16 +606,16 @@ function checks(){const out=[],c=sel('civil'),r=sel('rebar');
 const SHEETS={
  civil:{key:'civil',cols:[['t','Item Type','sel','types'],['e','Element','sel','el'],['f','Floor','sel','floors'],['p','Project','sel','projects'],['m','Mark / Ref','txt'],['L','L (m)','num'],['W','W (m)','num'],['D','D / H (m)','num'],['n','Count','num'],['q','Manual Qty','num'],['w','Waste %','num'],['g','Grade','sel','grades']],
   calc:[['_q','Quantity',2],['_u','Unit']],arH:{t:'النوع',e:'العنصر',f:'الدور',p:'المشروع',m:'الوصف / المرجع',L:'الطول',W:'العرض',D:'العمق/الارتفاع',n:'العدد',q:'كمية يدوية',w:'هالك %',g:'الرتبة',_q:'الكمية',_u:'الوحدة'},
-  show:['t','e','f','m','L','W','D','n','q','_q','_u','g'],filt:[['t','types'],['e','elAll'],['g','grades']],res:'_q',sheet:'Civil',tot:r=>[['m³',r.filter(x=>x._u==='m³').reduce((s,x)=>s+x._q,0)],['m²',r.filter(x=>x._u==='m²').reduce((s,x)=>s+x._q,0)]]},
+  show:['t','e','f','m','L','W','D','n','q','_q','_u','g'],filt:[['g','grades']],res:'_q',sheet:'Civil',tot:r=>[['m³',r.filter(x=>x._u==='m³').reduce((s,x)=>s+x._q,0)],['m²',r.filter(x=>x._u==='m²').reduce((s,x)=>s+x._q,0)]]},
  rebar:{key:'rebar',cols:[['p','Project','sel','projects'],['f','Floor','sel','floors'],['e','Element','sel','rebEl'],['m','Mark / Ref','txt'],['bt','Bar Type','sel','bt'],['cm','Calc Method','sel','cm'],['d','Dia (mm)','sel','dia'],['nb','No. Bars','num'],['L','Bar Length (m)','num'],['n','Element Count','num'],['lap','Lap / Hook per bar (m)','num'],['aL','Area L (m)','num'],['aW','Area W (m)','num'],['sx','Spacing X (m)','num'],['sy','Spacing Y (m)','num']],
   calc:[['_u','Bars Used',1],['_len','Total Length (m)',1],['_kg','Weight (kg)',1]],arH:{p:'المشروع',f:'الدور',e:'العنصر',m:'الوصف / المرجع',bt:'نوع السيخ',cm:'طريقة الحساب',d:'القطر',nb:'عدد الأسياخ',L:'طول السيخ',n:'عدد العناصر',lap:'وصلة/جنش للسيخ',aL:'طول المساحة',aW:'عرض المساحة',sx:'تباعد X',sy:'تباعد Y',_u:'الأسياخ المحسوبة',_len:'الطول الكلي',_kg:'الوزن (كجم)'},
-  show:['e','m','cm','d','nb','L','n','lap','_len','_kg'],filt:[['e','rebEl'],['d','dia'],['cm','cm']],res:'_kg',sheet:'Rebar',tot:r=>[['kg',r.reduce((s,x)=>s+x._kg,0)]]},
+  show:['e','m','cm','d','nb','L','n','lap','_len','_kg'],filt:[['d','dia']],res:'_kg',sheet:'Rebar',tot:r=>[['kg',r.reduce((s,x)=>s+x._kg,0)]]},
  stir:{key:'stir',cols:[['p','Project','sel','projects'],['f','Floor','sel','floors'],['e','Element','sel','rebEl'],['m','Mark / Ref','txt'],['d','Dia (mm)','sel','dia'],['ml','Member Length (m)','num'],['sp','Spacing (m)','num'],['w','Width (m)','num'],['h','Depth (m)','num'],['c','Cover (m)','num'],['hk','Hook (m)','num'],['ni','Stirrup Type','sel','stT'],['wi','Inner Width (m)','num'],['n','Element Count','num']],
   calc:[['_no','No. Stirrups',0],['_ln','Stirrup Length (m)',2],['_kg','Weight (kg)',1]],arH:{p:'المشروع',f:'الدور',e:'العنصر',m:'الوصف / المرجع',d:'القطر',ml:'طول العنصر',sp:'التباعد',w:'العرض',h:'العمق',c:'الغطاء',hk:'الجنش',ni:'نوع الكانة',wi:'عرض الداخلية',n:'عدد العناصر',_no:'عدد الكانات',_ln:'طول الكانة',_kg:'الوزن (كجم)'},
-  show:['e','m','d','ml','sp','w','h','c','hk','ni','wi','n','_no','_ln','_kg'],filt:[['e','rebEl'],['d','dia']],res:'_kg',sheet:'Stirrups',tot:r=>[['kg',r.reduce((s,x)=>s+x._kg,0)]]},
+  show:['e','m','d','ml','sp','w','h','c','hk','ni','wi','n','_no','_ln','_kg'],filt:[['d','dia']],res:'_kg',sheet:'Stirrups',tot:r=>[['kg',r.reduce((s,x)=>s+x._kg,0)]]},
  infra:{key:'infra',cols:[['t','Item Type','sel','inf'],['me','Meas. Method','sel','infM'],['p','Project','sel','projects'],['sz','Dia / Size','txt'],['L','Length (m)','num'],['W','Width (m)','num'],['D','Depth (m)','num'],['n','Count','num'],['m','Notes / Location','txt']],
   calc:[['_q','Quantity',2],['_u','Unit']],arH:{t:'البند',me:'طريقة القياس',p:'المشروع',sz:'القطر/المقاس',L:'الطول',W:'العرض',D:'العمق',n:'العدد',m:'ملاحظات / الموقع',_q:'الكمية',_u:'الوحدة'},
-  show:['t','me','sz','L','W','D','n','_q','_u','m'],filt:[['t','inf'],['me','infM']],res:'_q',grpKey:'t',sheet:'Infra',tot:r=>{const o={};r.forEach(x=>o[x._u]=(o[x._u]||0)+x._q);return Object.entries(o)}}
+  show:['t','me','sz','L','W','D','n','_q','_u','m'],filt:[['t','inf']],res:'_q',grpKey:'t',sheet:'Infra',tot:r=>{const o={};r.forEach(x=>o[x._u]=(o[x._u]||0)+x._q);return Object.entries(o)}}
 };
 const head=(S,k)=>L==='ar'?(S.arH[k]||k):([...S.cols,...S.calc].find(c=>c[0]===k)||[k,k])[1];
 const listOf=(name,row)=>name==='types'||name==='inf'?viewList(name):name==='stT'?[0,1,2]:name==='el'?(LS().el[row?.t]||[]):name==='elAll'?Object.values(LS().el).flat():name==='grades'?Object.keys(D.rates.grades):LS()[name]||[];
@@ -625,7 +650,7 @@ function visRows(name){
  if(st.sort){const {k,dir}=st.sort;rows=rows.slice().sort((a,b)=>{const x=a[k],y=b[k];const c=(typeof x==='number'||typeof y==='number')?N(x)-N(y):String(tr(x)).localeCompare(String(tr(y)),L);return c*dir})}
  return rows;
 }
-function groupsOf(name,rows){const S=SHEETS[name],gk=S.grpKey||'f';if(!F.group)return [[null,rows]];
+function groupsOf(name,rows){const S=SHEETS[name],gk=S.grpKey||'f';
  const order=gk==='f'?LS().floors:listOf(S.filt[0][1]);const m=new Map();rows.forEach(r=>{const k=r[gk]??'';if(!m.has(k))m.set(k,[]);m.get(k).push(r)});
  return [...m.keys()].sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)).map(k=>[k,m.get(k)])}
 function tablePage(name){
@@ -645,7 +670,7 @@ function tablePage(name){
  const sumRes=rs=>S.res==='_q'?Object.entries(rs.reduce((o,r)=>{o[r._u]=(o[r._u]||0)+r._q;return o},{})).filter(x=>x[1]).map(([u,v])=>fmt(v,1)+' '+u).join(' · '):fmt(rs.reduce((s,r)=>s+r[S.res],0),1)+' kg';
  let body;
  if(mob){body=`<ul class="ml">${groups.map(([k,rs])=>(k!==null?`<li class="grp" data-g="${esc(k)}"><span>${st.col.has(k)?'▸':'▾'} ${esc(gLabel(k))}</span><em class="num">${sumRes(rs)}</em></li>`:'')+
-  (k!==null&&st.col.has(k)?'':rs.map(r=>`<li data-id="${r.id}" style="--tc:${tcol(r)}"><div><b>${esc(tr(r.e||r.t))}</b>${r.d?' · Ø'+esc(r.d):''}${!F.group&&r.f?' · '+esc(trF(r.f)):''}<small dir="auto">${esc(r.m||'')}</small></div><em class="num">${fmt(r[S.res],dec(S.res)??1)} ${esc(S.res==='_q'?r._u:'kg')}</em></li>`).join(''))).join('')||`<li class="empty">${t('noData')}</li>`}</ul>`}
+  (k!==null&&st.col.has(k)?'':rs.map(r=>`<li data-id="${r.id}" style="--tc:${tcol(r)}"><div><b>${esc(tr(r.e||r.t))}</b>${r.d?' · Ø'+esc(r.d):''}<small dir="auto">${esc(r.m||'')}</small></div><em class="num">${fmt(r[S.res],dec(S.res)??1)} ${esc(S.res==='_q'?r._u:'kg')}</em></li>`).join(''))).join('')||`<li class="empty">${t('noData')}</li>`}</ul>`}
  else {body=`<table><thead><tr>${S.show.map(k=>{const s=st.sort&&st.sort.k===k?`<span class="ar">${st.sort.dir>0?' ▲':' ▼'}</span>`:'';return `<th class="s ${numK.has(k)||calcK.has(k)||k==='d'?'n':''}" data-sort="${k}">${esc(head(S,k))}${s}</th>`}).join('')}<th></th></tr></thead><tbody>${
   groups.map(([k,rs])=>(k!==null?`<tr class="grp" data-g="${esc(k)}" style="--bc:${bc}"><td colspan="${resI}"><span class="cv">${st.col.has(k)?'▸':'▾'}</span>${esc(gLabel(k))} <small style="font-weight:400;color:var(--mute)">(${rs.length})</small></td><td class="n" colspan="${S.show.length-resI+1}" style="text-align:start">${sumRes(rs)}<span class="gb"><i style="width:${(rs.reduce((s,r)=>s+(r[S.res]||0),0)/allRes*100).toFixed(1)}%"></i></span></td></tr>`:'')+
   (k!==null&&st.col.has(k)?'':rs.map(r=>`<tr class="row" data-id="${r.id}">${S.show.map(k2=>cell(r,k2)).join('')}<td class="op"><button data-open aria-label="${t('more')}" title="${t('more')}">⋯</button></td></tr>`).join(''))).join('')||`<tr><td colspan="${S.show.length+1}" class="empty">${t('noData')}</td></tr>`}</tbody></table>`}
@@ -656,7 +681,7 @@ function tablePage(name){
  const segH='<div class="psub">'+subNavH()+'</div>';
  return `<div class="tp"><div class="tools${st.open?' open':''}">${segH}<input type="search" id="q" placeholder="${t('search')}" value="${esc(st.q)}" aria-label="${t('search')}">
  <button class="btn" id="bFilt">${t('filters')}${fcount?' ('+fcount+')':''}</button>${fsel}
- ${fcount?`<button class="btn" id="bClr">${t('clear')}</button>`:''}<button class="btn" id="bGrp" aria-pressed="${F.group}">${t('group')}</button><button class="btn dsk" id="bPaste">${t('paste')}</button><button class="btn pri" id="bAdd">+ ${t('add')}</button></div>
+ ${fcount?`<button class="btn" id="bClr">${t('clear')}</button>`:''}<button class="btn pri" id="bAdd">+ ${t('add')}</button></div>
  <div class="twr"><div class="tw" id="tw">${body}</div>${railH(groups,gLabel)}</div><div class="sum"><span>${rows.length} ${t('rows')}</span>${issN?`<button class="btn" id="bIss" aria-pressed="${st.iss}" style="height:30px;color:var(--bad)">⚠ ${issN} ${t('iss')}</button>`:''}${tots}${diaSum}${F.p==='*'?`<span>· ${t('mult')}</span>`:''}</div></div>`;
 }
 const rowById=(key,id)=>D[key].find(r=>r.id===id);
@@ -800,7 +825,7 @@ const HIDE=(name,r)=>{if(name==='rebar'){const m=r.cm||'Manual';return m==='Manu
 const cleanHidden=(name,r)=>{const o={...r};if(o.fx)o.fx={...o.fx};HIDE(name,r).forEach(k=>{delete o[k];if(o.fx)delete o.fx[k]});return o};
 function editor(name,id){
  const S=SHEETS[name],isNew=id==null;
- const r=isNew?{p:F.p||LS().projects[0],...(F.f?{f:F.f}:{}),...(name==='civil'?{t:(subOf(view())||[])[3]||'Concrete'}:name==='rebar'?{cm:'Manual',bt:'Main',n:1}:name==='stir'?{c:0.025,ni:0,n:1}:{me:(subOf(view())||[])[0]==='site'?'Volume Based':'Length Based',t:(subOf(view())||[])[3],p:'Inf'})}:structuredClone(rowById(S.key,id));
+ const r=isNew?{p:F.p||LS().projects[0],...(F.f&&F.f!=='__sub'?{f:F.f}:{}),...(name==='civil'?{t:(subOf(view())||[])[3]||'Concrete'}:name==='rebar'?{cm:'Manual',bt:'Main',n:1}:name==='stir'?{c:0.025,ni:0,n:1}:{me:(subOf(view())||[])[0]==='site'?'Volume Based':'Length Based',t:(subOf(view())||[])[3],p:'Inf'})}:structuredClone(rowById(S.key,id));
  const opts=(list,v,row)=>`<option value=""></option>`+listOf(list,row).map(o=>`<option value="${esc(o)}"${String(o)===String(v)?' selected':''}>${esc(optL(list,o))}</option>`).join('');
  const res=()=>{const tmp=cleanHidden(name,r);D[S.key].push(tmp);calcAll();D[S.key].pop();
   return S.calc.map(([k,lab,d])=>`<span>${esc(head(S,k))}: <b>${typeof tmp[k]==='number'?fmt(tmp[k],d??2):esc(tmp[k])}</b></span>`).join('')+(tmp._auto?`<span>${t('autoEx')}</span>`:'')};
@@ -893,7 +918,7 @@ function repData(on){const a=agg(),S=[];
  if(on.has('infra')){const r=Object.entries(a.infQ).filter(x=>x[1]).map(([k,v])=>[tr(k),v,a.infU[k]||'']);if(r.length)S.push({t:t('infra'),h:[t('el'),t('q'),t('unit')],rows:r,tot:null,d:1})}
  if(on.has('cost'))S.push({t:t('costPk')+' ('+t('sar')+')',h:[t('pk'),t('amt')],rows:a.pk.filter(x=>x[1]).map(x=>[x[0],x[1]]),tot:a.total,d:0});
  return S}
-const ctxLine=()=>`${pLabel()}${F.f?' · '+trF(F.f):''}${F.e?' · '+elLabel(F.e):''}${F.scope!=='all'?' · '+t(SCOPES.find(x=>x[0]===F.scope)[1]):''}`;
+const ctxLine=()=>`${pLabel()}${F.f?' · '+trF(F.f):''}${F.e?' · '+elLabel(F.e):''}`;
 const today=()=>new Date().toLocaleDateString(L==='ar'?'ar-SA-u-nu-latn-ca-gregory':'en-GB',{year:'numeric',month:'long',day:'numeric'});
 function repText(S){const nl='\n';let s=`${t('repT')} — ${ctxLine()}${nl}${today()}${nl}`;
  S.forEach(x=>{s+=nl+'▪ '+x.t+nl;const mxs=x.h.length>3;x.rows.forEach(r=>s+='- '+r[0]+': '+(mxs?r.slice(1,-1).map((v,i)=>v?x.h[i+1]+'='+fmt(v,x.d):'').filter(Boolean).join('، ')+' | '+x.h[x.h.length-1]+' '+fmt(r[r.length-1],x.d):r.slice(1).map(v=>typeof v==='number'?fmt(v,x.d):v).filter(Boolean).join(' '))+nl);if(x.tot!=null)s+=`= ${t('total2')}: ${fmt(x.tot,x.d)}`+nl;if(x.foot)s+=`= ${x.foot[0]}: ${fmt(x.foot[x.foot.length-1],x.d)}`+nl});
@@ -1199,15 +1224,18 @@ const infCat=t=>EARTH_T.has(t)?'earth':ROAD_T.has(t)?'road':'net';
 const SUBS={civil:[['conc','sConc',r=>r.t==='Concrete','Concrete'],['fw','sFw',r=>r.t==='Formwork','Formwork'],['fin','sFin',r=>r.t==='Finishing','Finishing']],
  earth:[['bldg','sBldg',r=>r.t==='Earthwork','Earthwork'],['site','sSite',r=>EARTH_T.has(r.t),'Excavation']],
  infra:[['net','gNet',r=>infCat(r.t)==='net','Water Pipeline'],['road','gRoad',r=>infCat(r.t)==='road','Road']]};
-const GROUPS=[['dashboard','tDash','dashboard',[]],['civil','tCivil','civil',[['civil/conc','sConc','civil'],['civil/fw','sFw','formwork'],['civil/fin','sFin','finishing']]],
- ['reinf','gReinf','rebar',[['rebar','gBars','rebar'],['stirrups','tStir','stirrups']]],
- ['site','gSite','infra',[['earth/bldg','gEarth','earth'],['infra/net','gNet','infra'],['infra/road','gRoad','road']]]];
-function subNavH(){const grp=GROUPS.find(x=>x[0]===grpOf(view()));const vv_=view(),cs_=subOf(vv_);
- if(!grp||!grp[3].length)return '';return `<div class="seg sub" role="tablist">${grp[3].map(([h,l])=>{const a=h.split('/')[0]===vv_&&(!h.includes('/')||vv_==='earth'||(cs_&&h.split('/')[1]===cs_[0]));return `<a role="tab" href="#${h}" aria-selected="${a}">${t(l)}</a>`}).join('')}</div>${vv_==='earth'?`<div class="seg sub sm" role="tablist">${SUBS.earth.map(([k,l])=>`<a role="tab" href="#earth/${k}" aria-selected="${cs_&&cs_[0]===k}">${t(l)}</a>`).join('')}</div>`:''}`}
+const SHEETBAR=[['tCivil',[['civil/conc','sConc'],['civil/fw','sFw'],['civil/fin','sFin']]],['gReinf',[['rebar','gBars'],['stirrups','tStir']]],['gSite',[['earth/bldg','gEarth'],['infra/net','gNet'],['infra/road','gRoad']]]];
+const GROUPS=[['dashboard','tDash','dashboard',[]],['tables','gTables','civil',SHEETBAR.flatMap(x=>x[1])]];
+const chipInfo=h=>{const [v,sb]=h.split('/');const parts=v==='earth'?[['civil',r=>r.t==='Earthwork'],['infra',r=>EARTH_T.has(r.t)]]:[[sheetOfV(v),sb&&SUBS[v]?(SUBS[v].find(x=>x[0]===sb)||[])[2]:null]];
+ let n=0,iss=0;parts.forEach(([k,p])=>{sel(k,false).filter(r=>!p||p(r)).forEach(r=>{n++;if(Object.keys(validate(k,r)).length)iss++})});return {n,iss}};
+const sheetOfV=v=>({civil:'civil',rebar:'rebar',stirrups:'stir',infra:'infra'})[v];
+const curChip=()=>{const v=view(),cs=subOf(v);return v==='earth'?'earth/bldg':cs?v+'/'+cs[0]:v};
+function subNavH(){const v=view();if(grpOf(v)!=='tables')return '';const cur=curChip(),cs=subOf(v);
+ return `<div class="shbar" role="tablist">${SHEETBAR.map(([g,items])=>`<div class="shg"><small>${t(g)}</small><div class="shc">${items.map(([h,l])=>{const ci=chipInfo(h),on=h===cur;return `<a role="tab" href="#${h}" aria-selected="${on}" class="${on?'on':''}">${t(l)}<q>${fmt(ci.n)}</q>${ci.iss?`<i class="dot" title="${ci.iss}"></i>`:''}</a>`}).join('')}</div></div>`).join('<span class="shs"></span>')}</div>${v==='earth'?`<div class="seg sub sm" role="tablist">${SUBS.earth.map(([k,l])=>`<a role="tab" href="#earth/${k}" aria-selected="${cs&&cs[0]===k}">${t(l)}</a>`).join('')}</div>`:''}`}
 const viewList=name=>{const v=view(),sb=subOf(v),all=LS()[name]||[];
  if(name==='types')return v==='earth'?all.filter(x=>x==='Earthwork'):v==='civil'?all.filter(x=>x!=='Earthwork'):all;
  if(v==='earth')return all.filter(x=>EARTH_T.has(x));if(v==='infra'&&sb)return all.filter(x=>infCat(x)===sb[0]);return all};
-const grpOf=v=>v==='rebar'||v==='stirrups'?'reinf':v==='earth'||v==='infra'?'site':v;
+const grpOf=v=>['civil','rebar','stirrups','earth','infra'].includes(v)?'tables':v;
 const subOf=v=>{const p=location.hash.slice(1).split('/')[1];const L_=SUBS[v];if(!L_)return null;return (L_.find(x=>x[0]===p)||L_[0])};
 const view=()=>{const h=location.hash.slice(1).split('/')[0];return VIEWS.some(v=>v[0]===h)?h:'dashboard'};
 const sheetOf=v=>v==='earth'?((subOf('earth')||[])[0]==='site'?'infra':'civil'):({civil:'civil',rebar:'rebar',stirrups:'stir',infra:'infra'})[v];
@@ -1221,16 +1249,17 @@ function render(keepScroll){
  const v=view();if(v!==lastView){F.card=0;lastView=v}
  const links=list=>list.map(([k,l])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${svg(k)}<span>${t(l)}</span></a>`).join('');
  const g0=grpOf(v),curH=location.hash.slice(1)||'dashboard',cs=subOf(v);
- $('#nav').innerHTML=GROUPS.map(([g,l,ic,items])=>{const on=g===g0;const first=items.length?items[0][0]:g;
+ if(g0==='tables'){const h=location.hash.slice(1);if(h&&F.lastT!==h){F.lastT=h;saveF()}}
+ $('#nav').innerHTML=GROUPS.map(([g,l,ic,items])=>{const on=g===g0;const first=items.length?(F.lastT||items[0][0]):g;
   if(!items.length)return `<a href="#${g}"${on?' aria-current="page"':''}>${svg(ic)}<span>${t(l)}</span></a>`;
   return `<a href="#${first}"${on?' aria-current="page"':''}>${svg(ic)}<span>${t(l)}</span></a>`}).join('')+VIEWS.slice(6).filter(x=>x[0]===v).map(([k,l])=>`<a href="#${k}" aria-current="page">${svg(k)}<span>${t(l)}</span></a>`).join('');
- $('#snav').innerHTML=subNavH();
- $('#bnav').innerHTML=GROUPS.map(([g,l,ic,items])=>`<a href="#${items.length?items[0][0]:g}"${g===g0?' aria-current="page"':''}>${svg(ic)}<span>${t(g==='dashboard'?'tHome':g==='site'?'gSiteS':l)}</span></a>`).join('');
+ $('#snav').innerHTML='';
+ $('#bnav').innerHTML=GROUPS.map(([g,l,ic,items])=>`<a href="#${items.length?(F.lastT||items[0][0]):g}"${g===g0?' aria-current="page"':''}>${svg(ic)}<span>${t(g==='dashboard'?'tHome':l)}</span></a>`).join('');
  const projs=[...new Set(LS().projects.concat(D.civil.map(r=>r.p),D.rebar.map(r=>r.p),D.infra.map(r=>r.p)).filter(Boolean))];
  const av=elsAvail();if(F.e&&!av.some(([k])=>k===F.e)){F.e='';saveF();calcAll()}
- const nOn=[F.p,F.f,F.e].filter(Boolean).length+(F.scope&&F.scope!=='all'?1:0);
+ const nOn=[F.p,F.f,F.e].filter(Boolean).length;
  $('#bFlt').classList.toggle('on',nOn>0);
- $('#bFlt').innerHTML=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M6 12h12M10 19h4"/></svg><span>${esc(pLabel())} · ${esc(F.f?trF(F.f):t('allF'))} · ${esc(F.e?elLabel(F.e):t('allE'))}${F.scope&&F.scope!=='all'?' · '+esc(t(SCOPES.find(x=>x[0]===F.scope)[1])):''} · ${esc(t(F.dash||'gen'))}</span><span aria-hidden="true">▾</span>`;
+ $('#bFlt').innerHTML=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M6 12h12M10 19h4"/></svg><span>${esc(pLabel())} · ${esc(F.f?trF(F.f):t('allF'))} · ${esc(F.e?elLabel(F.e):t('allE'))}</span><span aria-hidden="true">▾</span>`;
  if($('#fpop').classList.contains('on'))fpopDraw();
  const tw=$('#tw'),sc=keepScroll&&tw?[tw.scrollTop,tw.scrollLeft]:null;
  $('#main').innerHTML=v==='dashboard'?dash():v==='rates'?ratesPage():v==='settings'?setPage():tablePage(sheetOf(v));
@@ -1240,6 +1269,7 @@ const main=$('#main');
 main.addEventListener('scroll',e=>{if(e.target.id!=='tw')return;const tw=e.target,top=tw.scrollTop+(tw.querySelector('thead')?.offsetHeight||0)+2;let cur=null;
  tw.querySelectorAll('[data-g]').forEach(g=>{if(g.offsetTop<=top)cur=g.dataset.g});document.querySelectorAll('.rail [data-sg]').forEach(b=>b.classList.toggle('on',b.dataset.sg===cur))},true);
 main.addEventListener('click',e=>{
+ const kb=e.target.closest('[data-kpi]');if(kb){F.kpi=kb.dataset.kpi;saveF();return render()}
  const b=e.target.closest('[data-dash],[data-scope]');if(b){if(b.dataset.dash){F.dash=b.dataset.dash;F.card=0}if(b.dataset.scope)F.scope=b.dataset.scope;saveF();return render()}
  const sh=sheetOf(view());
  if(sh){const st=tsOf(sh);
@@ -1280,10 +1310,8 @@ function fpopDraw(){calcAll();const av=elsAvail();const projs=[...new Set(LS().p
  const chip=(k,v,lab,on)=>`<button data-fk="${k}" data-fv="${esc(v)}" aria-pressed="${on}">${esc(lab)}</button>`;
  const row=(lab,html)=>`<div class="fr"><b>${esc(lab)}</b><div class="chips">${html}</div></div>`;
  $('#fpop').innerHTML=row(t('project'),chip('p','',t('allP'),!F.p)+chip('p','*',t('wholeS'),F.p==='*')+projs.map(p=>chip('p',p,p,F.p===p)).join(''))
- +row(t('fl'),chip('f','',t('allF'),!F.f)+LS().floors.filter(f=>D.civil.concat(D.rebar).some(r=>r.f===f&&pOK(r))).map(f=>chip('f',f,trF(f),F.f===f)).join(''))
- +row(t('el'),chip('e','',t('allE'),!F.e)+av.map(([k])=>chip('e',k,elLabel(k),F.e===k)).join(''))
- +row(L==='ar'?'النطاق':'Scope',SCOPES.map(([k,l])=>chip('scope',k,t(l),(F.scope||'all')===k)).join(''))
- +row(L==='ar'?'العرض':'View',['gen','qty','cost'].map(k=>chip('dash',k,t(k),(F.dash||'gen')===k)).join(''))}
+ +row(t('fl'),chip('f','',t('allF'),!F.f)+chip('f','__sub',trF('__sub'),F.f==='__sub')+LS().floors.filter(f=>D.civil.concat(D.rebar).some(r=>r.f===f&&pOK(r))).map(f=>chip('f',f,trF(f),F.f===f)).join(''))
+ +row(t('el'),chip('e','',t('allE'),!F.e)+av.map(([k])=>chip('e',k,elLabel(k),F.e===k)).join(''))}
 const pops={f:[$('#fw'),$('#fpop'),$('#bFlt')],m:[$('#mw'),$('#mpop'),$('#bMore')]};let popT={};
 const popShow=(k,on)=>{const[,p,b]=pops[k];clearTimeout(popT[k]);if(on){if(k==='f')fpopDraw();else mpopDraw();Object.keys(pops).forEach(o=>{if(o!==k)popShow(o,false)})}p.classList.toggle('on',on);b.setAttribute('aria-expanded',on)};
 const hoverOK=matchMedia('(hover:hover) and (pointer:fine)');
