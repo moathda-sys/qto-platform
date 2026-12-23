@@ -158,7 +158,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 .dash{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .dtop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .dtop h1{font-size:clamp(22px,3vw,32px);margin-inline-start:auto;white-space:nowrap;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .kpi{font:inherit;text-align:start;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;display:flex;flex-direction:column;gap:1px;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;min-width:0}
 .kpi:hover{transform:translateY(-2px);border-color:var(--kc);box-shadow:0 6px 16px light-dark(rgb(15 26 42/.10),rgb(0 0 0/.35))}
 .kpi b{font-size:clamp(20px,2.2vw,30px);line-height:1.15;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--pri)}
@@ -170,7 +170,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 .kpi.on::after{content:"";position:absolute;bottom:-9px;inset-inline-start:calc(50% - 8px);border:8px solid transparent;border-top-color:var(--gold);border-bottom:0}
 .dpanel{display:flex;flex-direction:column;min-height:0;flex:1;border-top:3px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent);padding:10px;gap:8px}
 .dph{font-weight:700;color:var(--pri);font-size:15px;padding:0 4px}
-.dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;min-height:0;flex:1}
+.dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;min-height:0;flex:1}.dg2.n1{grid-template-columns:minmax(0,1fr)}.dg2.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rq{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 8px;padding:4px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .rq span{font-size:13px;color:var(--mute)}.rq b{font-size:22px;font-family:"Inter",sans-serif}.rq small{color:var(--mute)}.rq .gauge{grid-column:1/4}
 .sh{font-size:13px;margin:12px 2px 6px;color:var(--mute)}
@@ -185,10 +185,12 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;backgro
 .dg.c{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))}
 #dpick{display:none}
 @media(max-width:900px){
- .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .kpis{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+ .kpis::-webkit-scrollbar{height:8px;-webkit-appearance:none;display:block}.kpis::-webkit-scrollbar-track{background:var(--grp);border-radius:6px}.kpis::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--pri) 55%,var(--grp));border-radius:6px}
+ .kpi{flex:0 0 38%;scroll-snap-align:start}
  .kpi{padding:8px 9px 6px}.kpi b{font-size:19px}.kpi span{font-size:12px}.kpi .kd{display:none}.kpi .ks{display:none}
  .kpi.on::after{bottom:-8px}
- .dg2{grid-template-columns:minmax(0,1fr);flex:none}
+ .dg2,.dg2.n3{grid-template-columns:minmax(0,1fr);flex:none}
  .dash{display:flex;flex-direction:column;overflow-y:auto}.dpanel{flex:none}
  .dg2 .card{overflow:visible}
  .dg2 .cb{overflow-y:visible!important;overflow-x:auto!important;max-height:none}
@@ -560,8 +562,7 @@ function dash(){
  const lenT=a.inf.filter(r=>r._u==='m').reduce((s,r)=>s+r._q,0);
  const AR=L==='ar';
  const kp=[['conc',t('conc'),t('m3'),fmt(a.vol,1),'var(--c-conc)'],['reb',t('reb'),t('t'),fmt(a.kg/1000,2),'var(--c-reb)',a.vol?`${fmt(ratio)} ${t('kgm3')}`:''],
-  ['fw',L==='ar'?'الشدات والتشطيبات':'Formwork & finishes',t('m2'),fmt(a.fw),'var(--c-fw)'],['exc',t('exc'),t('m3'),fmt(a.exc),'var(--c-earth)'],
-  ['inf',t('infra'),AR?'م.ط':'m',fmt(lenT),'var(--c-inf)'],['cost',t('total'),t('sar'),fmt(a.total),'var(--c-cost)']];
+  ['fw',L==='ar'?'الشدات والتشطيبات':'Formwork & finishes',t('m2'),fmt(a.fw),'var(--c-fw)'],['inf',t('infra'),AR?'م.ط':'m',fmt(lenT),'var(--c-inf)'],['cost',t('total'),t('sar'),fmt(a.total),'var(--c-cost)']];
  const K=kp.some(x=>x[0]===F.kpi)?F.kpi:'conc';
  const panel=(title,unit,body,cc)=>card(title,unit,body,'',cc);
  let P=[],ttl='';
@@ -569,14 +570,14 @@ function dash(){
   const els=LS().el.Concrete.filter(e=>a.byEl[e]),cfl=LS().floors.filter(f=>a.conc.some(r=>r.f===f));
   const cRows=els.map(e=>{const r=[tr(e),...cfl.map(f=>a.conc.filter(x=>x.e===e&&x.f===f).reduce((s,x)=>s+x._q,0)),a.byEl[e]];r.d=2;return r});
   const cT=els.length?heatTbl([t('el'),...cfl.map(trF),t('total2')],cRows,[t('total2'),...cfl.map(f=>a.byFl[f]||0),a.vol],'var(--c-conc)'):nodata();
-  P=[panel(t('concEl'),t('m3'),bars(a.byEl,2,null,tr,'var(--c-conc)'),'var(--c-conc)'),panel(t('concFl'),t('m3'),cT,'var(--c-conc)')];
+  P=[panel(t('concFl'),t('m3'),cT,'var(--c-conc)')];
  } else if(K==='reb'){
   const diaO={};LI_dia().forEach(d=>{if(a.dia[d])diaO['Ø'+d]=a.dia[d]/1000});
   const ds=LI_dia().filter(d=>Object.values(a.mx).some(o=>o[d])),fls=LS().floors.concat('—').filter(f=>a.mx[f]);
   const mxRows=fls.map(f=>{const r=[trF(f),...ds.map(d=>a.mx[f][d]||0),ds.reduce((s,d)=>s+(a.mx[f][d]||0),0)];r.d=0;return r});
   const mxT=fls.length?heatTbl([t('fl'),...ds.map(d=>'Ø'+d),t('total2')],mxRows,[t('total2'),...ds.map(d=>a.dia[d]||0),a.kg],'var(--c-reb)'):nodata();
   const rq=a.vol?`<div class="rq"><span>${t('ratio')}</span><b>${fmt(ratio)}</b><small>${t('kgm3')}</small>${gauge}</div>`:'';
-  P=[panel(t('rebDia'),t('t'),rq+bars(diaO,2,Object.keys(diaO),x=>x,'var(--c-reb)'),'var(--c-reb)'),panel(t('rebMx'),t('reb')+' + '+t('tStir')+' · '+(AR?'كجم':'kg'),mxT,'var(--c-reb)')];
+  P=[panel(t('rebMx'),t('reb')+' + '+t('tStir')+' · '+(AR?'كجم':'kg'),rq+mxT,'var(--c-reb)')];
  } else if(K==='fw'){
   const fwEl={},fwFl={};a.civ.filter(r=>r.t==='Formwork').forEach(r=>{fwEl[r.e]=(fwEl[r.e]||0)+r._q;fwFl[r.f||'—']=(fwFl[r.f||'—']||0)+r._q});
   P=[panel(AR?'الشدات حسب العنصر والدور':'Formwork by element & floor',t('m2'),bars(fwEl,1,null,tr,'var(--c-fw)')+(Object.keys(fwFl).length>1?bars(fwFl,1,LS().floors.concat('—'),trF,'var(--c-fw)'):''),'var(--c-fw)'),panel(t('fin'),'',bars(a.fn,1,null,tr,'var(--c-fin)'),'var(--c-fin)')];
@@ -585,7 +586,9 @@ function dash(){
   P=[panel((AR?'الحفر والردم — مبنى':'Earthworks — building'),t('m3'),bars(a.ew,1,null,tr,'var(--c-earth)'),'var(--c-earth)'),panel((AR?'الحفر والردم — موقع':'Earthworks — site'),t('m3'),bars(site,1,null,tr,'var(--c-earth)')+infN,'var(--c-earth)')];
  } else if(K==='inf'){
   const net={},road={};Object.entries(a.infQ).forEach(([k,v])=>{if(EARTH_T.has(k))return;(infCat(k)==='road'?road:net)[k]=v});
-  P=[panel(t('gNet'),'',bars(net,1,null,tr,'var(--c-inf)')+infN,'var(--c-inf)'),panel(t('gRoad'),'',bars(road,1,null,tr,'var(--c-inf)'),'var(--c-inf)')];
+  const site={};a.inf.filter(r=>r.t==='Excavation'||r.t==='Backfill').forEach(r=>site[r.t]=(site[r.t]||0)+r._q);
+  const ewH=(Object.keys(a.ew).length?`<h3 class="sh">${AR?'مبنى':'Building'}</h3>`+bars(a.ew,1,null,tr,'var(--c-earth)'):'')+(Object.keys(site).length?`<h3 class="sh">${AR?'موقع':'Site'}</h3>`+bars(site,1,null,tr,'var(--c-earth)'):'')||nodata();
+  P=[panel(t('gEarth'),t('m3'),ewH,'var(--c-earth)'),panel(t('gNet'),'',bars(net,1,null,tr,'var(--c-inf)')+infN,'var(--c-inf)'),panel(t('gRoad'),'',bars(road,1,null,tr,'var(--c-inf)'),'var(--c-inf)')];
  } else {
   const legend=pkC.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
   const byFlC={},byElC={};a.conc.forEach(r=>{const c=r._q*N(R.grades[r.g]);byFlC[r.f||'—']=(byFlC[r.f||'—']||0)+c;byElC[r.e]=(byElC[r.e]||0)+c});
@@ -596,7 +599,7 @@ function dash(){
  const kk=kp.find(x=>x[0]===K);
  return `<div class="dash">
  <div class="kpis" role="tablist">${kp.map(x=>`<button class="kpi${x[0]===K?' on':''}" role="tab" aria-selected="${x[0]===K}" data-kpi="${x[0]}" style="--kc:${x[4]}"><b>${x[3]}</b><span>${esc(x[1])} <em>${esc(x[2])}</em></span>${x[5]?`<small class="ks">${esc(x[5])}</small>`:''}<i class="kd">${AR?'التفاصيل':'Details'} ${x[0]===K?'▴':'▾'}</i></button>`).join('')}</div>
- <div class="dpanel"><div class="dph">${AR?'تفاصيل':'Details:'} ${esc(kk[1])}</div><div class="dg2">${P.join('')}</div></div></div>`;
+ <div class="dpanel"><div class="dph">${AR?'تفاصيل':'Details:'} ${esc(kk[1])}</div><div class="dg2 n${P.length}">${P.join('')}</div></div></div>`;
 }
 function checks(){const out=[],c=sel('civil'),r=sel('rebar');
  const a=c.filter(x=>x._q&&(!x.t||!x.e)).length,b=c.filter(x=>x.t==='Concrete'&&!x.g&&x._q).length,d=r.filter(x=>has(x.L)&&(!x.e||!x.cm||!x.d)).length;
@@ -1376,7 +1379,7 @@ addEventListener('hashchange',()=>render());
 let rz;addEventListener('resize',()=>{if(EDIT)return;clearTimeout(rz);rz=setTimeout(()=>render(true),150)});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyMode);
 new MutationObserver(applyMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-window.__qto={readBook,exportBook,diffBook,get D(){return D}};
+window.__qto={readBook,exportBook,diffBook,get D(){return D},get F(){return F},agg,calcAll,tr,trF};
 function migLen(){try{if(localStorage.getItem('qto.mig.len1'))return;const P=new Set(['Water Pipeline','Sewer Pipeline','Stormwater Pipeline','Electrical Duct Bank','Telecom Duct Bank']);let c=0;D.infra.forEach(r=>{if(P.has(r.t)&&r.me==='Volume Based'){r.me='Length Based';c++}});localStorage.setItem('qto.mig.len1','1');if(c)touch()}catch(e){}}
 migProd();migLen();render();
 }
